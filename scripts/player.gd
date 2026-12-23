@@ -1,3 +1,4 @@
+#region player_Start
 extends CharacterBody3D
 
 
@@ -31,7 +32,9 @@ var FLOOR_COOL = 0
 
 @export var ground_accel:float
 @export var aerial_accel:float
+#endregion
 
+#region player_Ready&Input
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -45,7 +48,9 @@ func _input(event: InputEvent) -> void:
 		head.rotate_x(camera_rotation.y)
 		head.rotate_y(camera_rotation.x)
 		#print(camera_rotation)
+#endregion
 
+#region player_Main
 func _physics_process(delta: float) -> void:
 	# Adds Gravity
 	#print(velocity.y)
@@ -98,7 +103,9 @@ func _physics_process(delta: float) -> void:
 	head.transform.origin = _headbob(t_bob)
 	
 	move_and_slide()
+#endregion
 
+#region player_Functions
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO
 	pos.y = sin(time * BOB_FREQ * 1.5) * BOB_AMP
@@ -111,3 +118,4 @@ func fire_weapon():
 	current_weapon.fire_projectile(camera.global_position, -camera.transform.basis.z)
 	audio.play()
 	anim.play("stenFire")
+#endregion
